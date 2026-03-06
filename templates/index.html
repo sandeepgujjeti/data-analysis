@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dataset Analyzer</title>
+</head>
+
+<body>
+
+<h1>Upload CSV Dataset</h1>
+
+<form method="POST" enctype="multipart/form-data">
+    <input type="file" name="file" required>
+    <button type="submit">Upload</button>
+</form>
+
+{% if summary %}
+
+<h2>Dataset Summary</h2>
+<div>
+{{ summary | safe }}
+</div>
+
+<h2>Visualization</h2>
+<img src="{{ plot_path }}" width="600">
+
+{% endif %}
+
+</body>
+</html>
